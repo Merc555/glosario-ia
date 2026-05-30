@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>María Esperanza Romero · Glosario IA</title>
+  <meta name="description" content="Glosario de Inteligencia Artificial por María Esperanza Romero — Tecnología, Gerencia y Estrategia"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --dark: #0d0d12;
+      --ink: #1a1a2e;
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --gold-pale: #f5edd8;
+      --teal: #2d6a6a;
+      --rose: #c2545c;
+      --muted: #8a8a9a;
+      --border: #e0d9cc;
+      --card: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(45,106,106,0.1) 0%, transparent 60%);
+    }
+
+    .hero-ornament {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: white;
+      margin: 0 auto 28px;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+
+    .hero-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: #f0ebe0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+    }
+
+    .hero-name em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-role {
+      margin-top: 14px;
+      color: rgba(240,235,224,0.5);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+
+    .hero-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px auto;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      color: rgba(240,235,224,0.6);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+    }
+
+    .btn-primary {
+      padding: 13px 28px;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #e8d5a3;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      padding: 13px 28px;
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+    }
+
+    .li-icon { font-size: 1rem; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(201,168,76,0.4);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    /* ── GLOSARIO SECTION ── */
+    .glosario-section {
+      padding: 80px 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* Search & filters */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 14px 18px 14px 44px;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+    }
+
+    .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+    .search-wrap input::placeholder { color: var(--muted); }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 7px 18px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-pale);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      padding: 28px;
+      position: relative;
+      transition: background 0.2s;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 28px; right: 28px;
+      height: 0;
+    }
+
+    .card:hover { background: var(--gold-pale); }
+
+    .card-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+
+    .card-term {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .card-def {
+      font-size: 0.82rem;
+      color: #5a5a7a;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 3px 10px;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .tag-agente    { background: rgba(45,106,106,0.1);  color: var(--teal); }
+    .tag-plataforma{ background: rgba(201,168,76,0.12); color: #8a6a1e; }
+    .tag-herramienta{ background: rgba(194,84,92,0.1);  color: var(--rose); }
+    .tag-concepto  { background: rgba(13,13,18,0.07);   color: var(--ink); }
+
+    .no-results {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 0;
+      font-size: 0.9rem;
+      display: none;
+      grid-column: 1/-1;
+      background: var(--card);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 40px 30px;
+      color: rgba(240,235,224,0.3);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--gold-light); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .card:nth-child(1)  { animation-delay: 0.03s; }
+    .card:nth-child(2)  { animation-delay: 0.06s; }
+    .card:nth-child(3)  { animation-delay: 0.09s; }
+    .card:nth-child(4)  { animation-delay: 0.12s; }
+    .card:nth-child(5)  { animation-delay: 0.15s; }
+    .card:nth-child(6)  { animation-delay: 0.18s; }
+    .card:nth-child(7)  { animation-delay: 0.21s; }
+    .card:nth-child(8)  { animation-delay: 0.24s; }
+    .card:nth-child(9)  { animation-delay: 0.27s; }
+    .card:nth-child(10) { animation-delay: 0.30s; }
+    .card:nth-child(11) { animation-delay: 0.33s; }
+    .card:nth-child(12) { animation-delay: 0.36s; }
+    .card:nth-child(13) { animation-delay: 0.39s; }
+    .card:nth-child(14) { animation-delay: 0.42s; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 80px 20px 70px; }
+      .glosario-section { padding: 50px 18px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-ornament">// portafolio profesional</div>
+
+  <div class="hero-avatar">MR</div>
+
+  <h1 class="hero-name">
+    María <em>Esperanza</em><br>Romero
+  </h1>
+
+  <p class="hero-role">Tecnología · Gerencia · Estrategia</p>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-desc">
+    Profesional en tecnología con enfoque estratégico y de gestión.
+    Explorando el mundo de la Inteligencia Artificial, los agentes
+    y sus aplicaciones en entornos empresariales.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#glosario" class="btn-outline">
+      Ver Glosario ↓
+    </a>
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ══ GLOSARIO ══ -->
+<section class="glosario-section" id="glosario">
+
+  <div class="section-label">// recurso educativo</div>
+  <h2 class="section-title">Glosario <span>IA</span></h2>
+  <p class="section-sub">14 términos clave de Inteligencia Artificial y Desarrollo</p>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Buscar término o definición…" oninput="filterCards()"/>
+    </div>
+    <div class="cats">
+      <button class="cat-btn active" onclick="filterCat('all',this)">Todos</button>
+      <button class="cat-btn" onclick="filterCat('agente',this)">Agentes</button>
+      <button class="cat-btn" onclick="filterCat('plataforma',this)">Plataformas</button>
+      <button class="cat-btn" onclick="filterCat('herramienta',this)">Herramientas</button>
+      <button class="cat-btn" onclick="filterCat('concepto',this)">Conceptos</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">01</div>
+      <div class="card-term">Agente</div>
+      <div class="card-def">Software que percibe su entorno y actúa para lograr objetivos.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">02</div>
+      <div class="card-term">Multiagente</div>
+      <div class="card-def">Múltiples agentes colaborando para resolver problemas más complejos juntos.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">03</div>
+      <div class="card-term">Sistema Multiagente</div>
+      <div class="card-def">Dividir tareas grandes entre varios agentes especializados simultáneamente.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="herramienta">
+      <div class="card-num">04</div>
+      <div class="card-term">DROID</div>
+      <div class="card-def">Framework para construir sistemas multiagente con IA fácilmente.</div>
+      <span class="card-tag tag-herramienta">Herramienta</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">05</div>
+      <div class="card-term">Fake Bot</div>
+      <div class="card-def">Bot que simula ser humano para engañar usuarios.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">06</div>
+      <div class="card-term">Repositorio</div>
+      <div class="card-def">Guardar, versionar y colaborar en código de forma organizada.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">07</div>
+      <div class="card-term">GitHub</div>
+      <div class="card-def">Plataforma para alojar repositorios y colaborar en código.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">08</div>
+      <div class="card-term">GitHub — Cómo funciona</div>
+      <div class="card-def">Guardas código, haces cambios, subes versiones y colaboras online.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">09</div>
+      <div class="card-term">Claude vs DROID</div>
+      <div class="card-def">Claude es IA conversacional; DROID construye sistemas multiagente autónomos.</div>
+      <span class="card-tag tag-agente">Comparativa</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">10</div>
+      <div class="card-term">Open Cloud</div>
+      <div class="card-def">Plataforma cloud abierta para desplegar servicios escalables fácilmente.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="herramienta">
+      <div class="card-num">11</div>
+      <div class="card-term">Sesión de Uso en Ollama</div>
+      <div class="card-def">Interacción activa con un modelo de IA localmente en ejecución.</div>
+      <span class="card-tag tag-herramienta">Herramienta</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">12</div>
+      <div class="card-term">Sistema Apredictivo de Agentes</div>
+      <div class="card-def">Sistema donde agentes aprenden y anticipan comportamientos futuros automáticamente.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">13</div>
+      <div class="card-term">Capacitaciones con Agente</div>
+      <div class="card-def">Entrenar agentes con datos reales para mejorar respuestas futuras.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">14</div>
+      <div class="card-term">Skill</div>
+      <div class="card-def">Habilidad específica que un agente ejecuta para resolver tareas.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+    <div class="no-results" id="noResults">No se encontraron términos.</div>
+  </div>
+
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>
+    María Esperanza Romero · Glosario IA · 2026 ·
+    <a href="https://www.linkedin.com/in/maria-esperanza-romero-tecnologia-gerencia-estrategia"
+       target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  let activeCat = 'all';
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.card[data-cat]');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const term = card.querySelector('.card-term').textContent.toLowerCase();
+      const def  = card.querySelector('.card-def').textContent.toLowerCase();
+      const cat  = card.dataset.cat;
+      const matchSearch = term.includes(query) || def.includes(query);
+      const matchCat    = activeCat === 'all' || cat === activeCat;
+
+      card.style.display = (matchSearch && matchCat) ? '' : 'none';
+      if (matchSearch && matchCat) visible++;
+    });
+
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function filterCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+</script>
+
+</body>
+</html>
