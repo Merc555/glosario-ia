@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glosario IA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #00ffb3;
+      --accent2: #ff4f7b;
+      --accent3: #7b61ff;
+      --text: #e8e8f0;
+      --muted: #5a5a7a;
+      --card-bg: #14141f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,179,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,179,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 60px 40px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-tag {
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span.accent { color: var(--accent); }
+    h1 span.accent2 { color: var(--accent2); }
+
+    .subtitle {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    .count-badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 14px;
+      border: 1px solid var(--accent3);
+      color: var(--accent3);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 50px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .search-wrap {
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      padding: 14px 20px 14px 45px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-wrap input::placeholder { color: var(--muted); }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .cat-btn {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,255,179,0.05);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--accent-color, var(--accent));
+      transition: height 0.3s ease;
+    }
+
+    .card:hover { background: #1a1a28; }
+    .card:hover::before { height: 100%; }
+
+    .card-num {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      margin-bottom: 14px;
+    }
+
+    .card-term {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-def {
+      font-size: 0.78rem;
+      color: #9898b8;
+      line-height: 1.7;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 3px 10px;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      opacity: 0.6;
+    }
+
+    .tag-agente { color: var(--accent); --accent-color: var(--accent); }
+    .tag-plataforma { color: var(--accent3); --accent-color: var(--accent3); }
+    .tag-herramienta { color: var(--accent2); --accent-color: var(--accent2); }
+    .tag-concepto { color: #f0c040; --accent-color: #f0c040; }
+
+    .no-results {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 0;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      border-top: 1px solid var(--border);
+    }
+
+    .card { animation: fadeUp 0.4s ease both; }
+    .card:nth-child(1)  { animation-delay: 0.02s; }
+    .card:nth-child(2)  { animation-delay: 0.04s; }
+    .card:nth-child(3)  { animation-delay: 0.06s; }
+    .card:nth-child(4)  { animation-delay: 0.08s; }
+    .card:nth-child(5)  { animation-delay: 0.10s; }
+    .card:nth-child(6)  { animation-delay: 0.12s; }
+    .card:nth-child(7)  { animation-delay: 0.14s; }
+    .card:nth-child(8)  { animation-delay: 0.16s; }
+    .card:nth-child(9)  { animation-delay: 0.18s; }
+    .card:nth-child(10) { animation-delay: 0.20s; }
+    .card:nth-child(11) { animation-delay: 0.22s; }
+    .card:nth-child(12) { animation-delay: 0.24s; }
+    .card:nth-child(13) { animation-delay: 0.26s; }
+    .card:nth-child(14) { animation-delay: 0.28s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">// glosario técnico</div>
+  <h1>
+    <span class="accent">GL</span>OS<span class="accent2">AR</span>IO<br>
+    <span style="font-size:0.5em; color: var(--muted); font-weight:400">Inteligencia Artificial & Desarrollo</span>
+  </h1>
+  <p class="subtitle">Definiciones esenciales · IA · Agentes · Plataformas · Herramientas</p>
+  <div class="count-badge">14 términos</div>
+</header>
+
+<main>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="searchInput" placeholder="Buscar término o definición..." oninput="filterCards()"/>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('all', this)">Todos</button>
+    <button class="cat-btn" onclick="filterCat('agente', this)">Agentes</button>
+    <button class="cat-btn" onclick="filterCat('plataforma', this)">Plataformas</button>
+    <button class="cat-btn" onclick="filterCat('herramienta', this)">Herramientas</button>
+    <button class="cat-btn" onclick="filterCat('concepto', this)">Conceptos</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">01</div>
+      <div class="card-term">Agente</div>
+      <div class="card-def">Software que percibe su entorno y actúa para lograr objetivos.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">02</div>
+      <div class="card-term">Multiagente</div>
+      <div class="card-def">Múltiples agentes colaborando para resolver problemas más complejos juntos.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">03</div>
+      <div class="card-term">Sistema Multiagente (para qué sirve)</div>
+      <div class="card-def">Dividir tareas grandes entre varios agentes especializados simultáneamente.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="herramienta">
+      <div class="card-num">04</div>
+      <div class="card-term">DROID</div>
+      <div class="card-def">Framework para construir sistemas multiagente con IA fácilmente.</div>
+      <span class="card-tag tag-herramienta">Herramienta</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">05</div>
+      <div class="card-term">Fake Bot</div>
+      <div class="card-def">Bot que simula ser humano para engañar usuarios.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">06</div>
+      <div class="card-term">Repositorio</div>
+      <div class="card-def">Guardar, versionar y colaborar en código de forma organizada.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">07</div>
+      <div class="card-term">GitHub</div>
+      <div class="card-def">Plataforma para alojar repositorios y colaborar en código.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">08</div>
+      <div class="card-term">GitHub (cómo funciona)</div>
+      <div class="card-def">Guardas código, haces cambios, subes versiones y colaboras online.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">09</div>
+      <div class="card-term">Claude vs DROID</div>
+      <div class="card-def">Claude es IA conversacional; DROID construye sistemas multiagente autónomos.</div>
+      <span class="card-tag tag-agente">Comparativa</span>
+    </div>
+
+    <div class="card" data-cat="plataforma">
+      <div class="card-num">10</div>
+      <div class="card-term">Open Cloud</div>
+      <div class="card-def">Plataforma cloud abierta para desplegar servicios escalables fácilmente.</div>
+      <span class="card-tag tag-plataforma">Plataforma</span>
+    </div>
+
+    <div class="card" data-cat="herramienta">
+      <div class="card-num">11</div>
+      <div class="card-term">Sesión de Uso en Ollama</div>
+      <div class="card-def">Interacción activa con un modelo de IA localmente en ejecución.</div>
+      <span class="card-tag tag-herramienta">Herramienta</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">12</div>
+      <div class="card-term">Sistema Apredictivo de Agentes</div>
+      <div class="card-def">Sistema donde agentes aprenden y anticipan comportamientos futuros automáticamente.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="agente">
+      <div class="card-num">13</div>
+      <div class="card-term">Capacitaciones con Agente</div>
+      <div class="card-def">Entrenar agentes con datos reales para mejorar respuestas futuras.</div>
+      <span class="card-tag tag-agente">Agente</span>
+    </div>
+
+    <div class="card" data-cat="concepto">
+      <div class="card-num">14</div>
+      <div class="card-term">Skill</div>
+      <div class="card-def">Habilidad específica que un agente ejecuta para resolver tareas.</div>
+      <span class="card-tag tag-concepto">Concepto</span>
+    </div>
+
+  </div>
+
+  <div class="no-results" id="noResults">No se encontraron términos.</div>
+</main>
+
+<footer>GLOSARIO IA · 2026 · 14 TÉRMINOS DEFINIDOS</footer>
+
+<script>
+  let activeCat = 'all';
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const term = card.querySelector('.card-term').textContent.toLowerCase();
+      const def  = card.querySelector('.card-def').textContent.toLowerCase();
+      const cat  = card.dataset.cat;
+      const matchSearch = term.includes(query) || def.includes(query);
+      const matchCat = activeCat === 'all' || cat === activeCat;
+
+      if (matchSearch && matchCat) {
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function filterCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+</script>
+
+</body>
+</html>
